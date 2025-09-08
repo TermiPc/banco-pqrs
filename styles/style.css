@@ -1,0 +1,332 @@
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: #121212;
+  color: #E0E0E0;
+}
+
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #B71C1C;
+  padding: 1rem 2rem;
+}
+
+.nav-left {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+}
+
+.logo {
+  width: 42px;
+  height: 42px;
+}
+
+.nav-menu {
+  display: flex;
+  gap: 1.5rem;
+}
+
+.nav-right {
+  display: flex;
+  gap: 1rem;
+}
+
+.navbar a {
+  color: #FFFFFF;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+
+.navbar a:hover {
+  color: #FFCDD2;
+}
+
+.main-image {
+  display: block;
+  max-width: 800px;     
+  height: auto;         
+  margin: 0 auto;       
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.3);
+}
+
+.navbarcontacto {
+  display: flex;
+  justify-content: center;
+  background-color: #E53935;
+  padding: 1rem;
+}
+
+.navbarcontacto a {
+  color: #FFFFFF;
+  margin: 0 1rem;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.navbarcontacto a:hover {
+  color: #FFCDD2;
+}
+
+.main-text {
+  max-width: 900px;             
+  margin: 3rem auto;            
+  padding: 2rem;
+  text-align: center;
+  background-color: #1E1E1E;    
+  border-radius: 10px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.3);
+  color: #E0E0E0;
+  border-top: 1px solid #BDBDBD;
+  border-bottom: 1px solid #BDBDBD;
+}
+
+.main-text h1 {
+  margin-bottom: 1rem;          
+  font-size: 2rem;
+}
+
+.main-text p {
+  line-height: 1.6;             
+  font-size: 1rem;
+}
+
+.footer {
+  background-color: #1E1E1E;  
+  color: #CCCCCC;             
+  text-align: center;
+  padding: 1rem 0;
+  font-size: 0.9rem;
+  border-top: 1px solid #444;
+  margin-top: 2rem;
+}
+
+
+.auth-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  background-color: #121212;
+}
+
+.auth-form {
+  background-color: #1E1E1E;
+  padding: 2rem 2.5rem;
+  border-radius: 12px;
+  box-shadow: 0 0 12px rgba(255, 0, 0, 0.3);
+  width: 100%;
+  max-width: 400px;
+  text-align: center;
+}
+
+.auth-form h2 {
+  color: #FFCDD2;
+  margin-bottom: 1.5rem;
+}
+
+.auth-form input {
+  width: 100%;
+  padding: 0.7rem;
+  margin: 0.5rem 0 1rem;
+  border: none;
+  border-radius: 5px;
+  background-color: #2C2C2C;
+  color: white;
+}
+
+.auth-form input:focus {
+  outline: 2px solid #B71C1C;
+}
+
+.auth-form button {
+  width: 100%;
+  padding: 0.8rem;
+  background-color: #B71C1C;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  color: white;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+
+.auth-form button:hover {
+  background-color: #D32F2F;
+}
+
+.auth-form p {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+}
+
+.auth-form a {
+  color: #FF8A80;
+  text-decoration: none;
+}
+
+.auth-form a:hover {
+  text-decoration: underline;
+}
+
+.contacto-container {
+  max-width: 600px;
+  margin: 4rem auto;
+  padding: 2rem;
+  background-color: #1E1E1E;
+  border-radius: 10px;
+  box-shadow: 0 0 12px rgba(183, 28, 28, 0.3);
+  text-align: center;
+  border-top: 1px solid #B71C1C;
+  border-bottom: 1px solid #B71C1C;
+}
+
+.contacto-container h1 {
+  color: #FF8A80;
+  margin-bottom: 1rem;
+}
+
+.contacto-container p {
+  font-size: 1.1rem;
+  line-height: 2;
+  color: #E0E0E0;
+}
+
+.contacto-container a {
+  display: inline-block;
+  margin-top: 2rem;
+  padding: 0.7rem 1.5rem;
+  background-color: #B71C1C;
+  color: #FFFFFF;
+  text-decoration: none;
+  border-radius: 8px;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+.contacto-container a:hover {
+  background-color: #D32F2F;
+}
+
+.contacto-container i {
+  color: #FF8A80;
+  margin-right: 8px;
+  font-size: 1.2rem;
+}
+
+.page-wrapper {
+  flex: 1;
+}
+
+.faq-section {
+  background-color: #1E1E1E;
+  color: #E0E0E0;
+  font-family: Arial, sans-serif;
+  max-width: 900px;
+  margin: 2rem auto;
+  padding: 1.5rem 2rem;
+  border-radius: 10px;
+  box-shadow: 0 0 15px rgba(183, 28, 28, 0.5);
+  border-top: 2px solid #B71C1C;
+  border-bottom: 2px solid #B71C1C;
+}
+
+.faq-section h1,
+.faq-section h2 {
+  color: #FF8A80;
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.faq-section #faq-list {
+  margin-bottom: 2rem;
+}
+
+.faq-section .faq-item {
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid #B71C1C;
+  padding-bottom: 1rem;
+}
+
+.faq-section .faq-question {
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 1.1rem;
+  margin: 0 0 0.5rem 0;
+  user-select: none;
+  color: #FFCDD2;
+}
+
+.faq-section .faq-answers {
+  margin-left: 1rem;
+  color: #DDD;
+}
+
+.faq-section .faq-answer {
+  margin: 0.4rem 0;
+  font-size: 0.95rem;
+}
+
+.faq-section .reply-form textarea {
+  width: 100%;
+  background-color: #2C2C2C;
+  color: #EEE;
+  border: none;
+  border-radius: 5px;
+  padding: 0.5rem;
+  resize: vertical;
+  font-family: inherit;
+}
+
+.faq-section .reply-form button {
+  margin-top: 0.5rem;
+  background-color: #B71C1C;
+  border: none;
+  color: white;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+.faq-section .reply-form button:hover {
+  background-color: #D32F2F;
+}
+
+.faq-section #faq-form textarea {
+  width: 100%;
+  background-color: #2C2C2C;
+  color: #EEE;
+  border: none;
+  border-radius: 5px;
+  padding: 0.7rem;
+  resize: vertical;
+  font-family: inherit;
+  margin-bottom: 0.5rem;
+}
+
+.faq-section #faq-form button {
+  background-color: #B71C1C;
+  color: white;
+  border: none;
+  padding: 0.7rem 1.5rem;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+.faq-section #faq-form button:hover {
+  background-color: #D32F2F;
+}
+
+.faq-section button {
+  display: block;
+  margin: 1rem auto 0 auto;
+}
+

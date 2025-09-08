@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PQRS Davivienda - Chat IA</title>
+  <link rel="stylesheet" href="styles/style.css"/>
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+</head>
+<body>
+  <header>
+    <div class="navbar">
+      <div class="nav-left">
+        <img src="Src/LogoD.png" alt="Logo" class="logo">
+        <div class="nav-menu">
+          <a href="index.html">Inicio</a>
+          <a href="pqrs.html">PQRS</a>
+          <a href="preguntas.html">Ayuda</a>
+          <a href="contacto.html">Contáctanos</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="contacto-container">
+    <h1>Asistente Virtual - Chat PQRS</h1>
+    <p>Haz tu pregunta y la IA intentará ayudarte. Si no resolvemos tu duda, se enviará la PQRS a un asesor.</p>
+
+    <div id="chat-box" style="height: 300px; overflow-y: auto; background: #2c2c2c; padding: 1rem; border-radius: 8px; margin-bottom: 1rem;"></div>
+
+    <form id="chat-form">
+      <input type="text" id="user-input" placeholder="Escribe tu pregunta..." required />
+      <button type="submit">Enviar</button>
+    </form>
+
+    <form id="pqrs-form" style="display:none;">
+      <input type="hidden" id="pqrs-mensaje" name="message" />
+    </form>
+  </main>
+
+  <script>
+    emailjs.init("-JAh93vGlHKJqt8hd");
+
+    const chatBox = document.getElementById('chat-box');
+    const userInput = document.getElementById('user-input');
+    const chatForm = document.getElementById('chat-form');
+    const pqrsForm = document.getElementById('pqrs-form');
+    const pqrsMensaje = document.getElementById('pqrs-mensaje');
+
+    const respuestasIA = {
+      "rechazada pese a tener saldo": "Puedes radicar tu PQR directamente desde nuestra app o página web. Adjunta un pantallazo del error y asegúrate de que tu saldo esté actualizado.",
+      "comisión que no reconozco": "Debes radicar tu PQR desde el canal digital o físico con una copia del extracto bancario afectado.",
+      "bloqueo de mi cuenta": "Dirígete a una oficina Davivienda con tu documento o llama a la línea 018000123456 para radicar tu queja.",
+      "demora en la atención": "Puedes ingresar a la sección PQRS de nuestra web y registrar tu queja seleccionando el canal afectado.",
+      // Agrega las demás aquí si lo deseas
+    };
+
+    let estado = "🔴";
+
+    function escribirIA(texto) {
+      const div = document.createElement('div');
+      div.innerHTML = `<p><strong>IA ${estado}:</strong> ${texto}</p>`;
+      chatBox.appendChild(div);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function escribirUsuario(texto) {
+      const div = document.createElement('div');
+      div.innerHTML = `<p><strong>Tú:</strong> ${texto}</p>`;
+      chatBox.appendChild(div);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    chatForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const texto = userInput.value;
+      escribirUsuario(texto);
+
+      const respuesta = Object.keys(respuestasIA).find(k => texto.toLowerCase().includes(k));
+
+      estado = "🔴";
+      if (respuesta) {
+        escribirIA(respuestasIA[respuesta]);
+        setTimeout(() => {
+          estado = "🟠";
+          escribirIA("¿Tu duda fue resuelta?");
+
+          const botones = document.createElement('div');
+          botones.innerHTML = `
+            <button onclick="resolver(true)">Sí</button>
+            <button onclick="resolver(false)">No</button>
+          `;
+          chatBox.appendChild(botones);
+        }, 1000);
+      } else {
+        escribirIA("Lo siento, no encontré una respuesta exacta. ¿Quieres que un asesor te contacte?");
+        const botones = document.createElement('div');
+        botones.innerHTML = `
+          <button onclick="resolver(true)">Sí</button>
+          <button onclick="resolver(false)">No</button>
+        `;
+        chatBox.appendChild(botones);
+      }
+
+      userInput.value = "";
+    });
+
+    function resolver(ok) {
+      if (ok) {
+        escribirIA("¡Gracias por tu consulta!");
+      } else {
+        estado = "🟠";
+        escribirIA("Un momento... estamos procesando tu solicitud.");
+        setTimeout(() => {
+          escribirIA("Vamos a remitir tu PQRS a un asesor.");
+          pqrsMensaje.value = "Consulta del cliente: " + userInput.value;
+          emailjs.sendForm('service_naaw6x5', 'template_fcd7gzd', pqrsForm)
+            .then(() => {
+              escribirIA("Tu PQRS ha sido enviada. Un asesor te contactará pronto.");
+            }, () => {
+              escribirIA("Ocurrió un error al enviar la PQRS. Inténtalo nuevamente.");
+            });
+        }, 15000);
+      }
+    }
+  </script>
+  <br>
+  <br>
+  <footer class="footer">
+    <p>&copy; 2025 Banco PQRS. Todos los derechos reservados.</p>
+</body>
+</html>

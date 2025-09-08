@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Iniciar sesión</title>
+  <link rel="stylesheet" href="styles/style.css" />
+</head>
+<body>
+  <div class="auth-container">
+    <div class="auth-form">
+      <h2>Iniciar sesión</h2>
+      <form id="login-form">
+        <input type="text" id="user" placeholder="Usuario" required />
+        <input type="password" id="pass" placeholder="Contraseña" required />
+        <button type="submit">Entrar</button>
+      </form>
+      <p>¿No tienes cuenta? <a href="register.html">Regístrate aquí</a></p>
+    </div>
+  </div>
+
+  <script>
+    const loginForm = document.getElementById("login-form");
+    loginForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+
+      const user = document.getElementById("user").value;
+      const pass = document.getElementById("pass").value;
+
+      const savedUser = localStorage.getItem("user");
+      const savedPass = localStorage.getItem("pass");
+
+      if (user === savedUser && pass === savedPass) {
+        localStorage.setItem("isLoggedIn", "true");
+        window.location.href = "index.html";
+      } else {
+        alert("Usuario o contraseña incorrectos");
+      }
+    });
+  </script>
+</body>
+<footer class="footer">
+  <p>&copy; 2025 Banco PQRS. Todos los derechos reservados.</p>
+</footer>
+</html>

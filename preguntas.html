@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <title>Banco PQRS - Preguntas Frecuentes</title>
+  <link rel="stylesheet" href="styles/style.css" />
+</head>
+<body>
+    <header>
+    <div class="navbar">
+      <div class="nav-left">
+        <img src="Src/LogoD.png" alt="Logo" class="logo">
+        <div class="nav-menu">
+          <a href="index.html">Inicio</a>
+          <a href="pqrs.html">PQRS</a>
+          <a href="preguntas.html">Ayuda</a>
+          <a href="contacto.html">Contáctanos</a>
+        </div>
+      </div>
+    </div>
+  </header>
+  <!-- Aquí empieza la sección FAQ, con la clase faq-section -->
+  <div class="faq-section">
+    <h1>Preguntas Frecuentes</h1>
+
+    <section id="faq-list"></section>
+
+    <h2>¿No encontraste tu pregunta? ¡Agrégala aquí!</h2>
+    <form id="faq-form">
+      <textarea id="new-question" placeholder="Escribe tu pregunta aquí..." rows="2" required></textarea><br />
+      <button type="submit">Enviar Pregunta</button>
+    </form>
+  </div>
+
+  <!-- Script que maneja la lógica FAQ -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const STORAGE_KEY = 'faqData';
+
+      let faqs;
+      try {
+        faqs = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [
+          {
+            question: '¿Cómo recupero mi clave?',
+            answers: ['Para recuperar tu clave, ve a la sección de recuperación en la página principal.']
+          },
+          {
+            question: '¿Cómo envío una PQRS?',
+            answers: ['Puedes enviarla desde la sección PQRS en el menú principal.']
+          }
+        ];
+      } catch (e) {
+        console.error('Error leyendo desde localStorage:', e);
+        faqs = [];
+      }
+
+      const faqList = document.getElementById('faq-list');
+      const form = document.getElementById('faq-form');
+      const newQuestionInput = document.getElementById('new-question');
+
+      function saveFaqs() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(faqs));
+      }
+
+      function createFaqItem(faq, index) {
+        const article = document.createElement('article');
+        article.classList.add('faq-item');
+
+        const question = document.createElement('h3');
+        question.classList.add('faq-question');
+        question.textContent = faq.question;
+
+        const answersDiv = document.createElement('div');
+        answersDiv.classList.add('faq-answers');
+        answersDiv.style.display = 'none';
+
+        faq.answers.forEach(answerText => {
+          const answerP = document.createElement('p');
+          answerP.classList.add('faq-answer');
+          answerP.textContent = answerText;
+          answersDiv.appendChild(answerP);
+        });
+
+        const replyForm = document.createElement('form');
+        replyForm.classList.add('reply-form');
+
+        const replyTextarea = document.createElement('textarea');
+        replyTextarea.rows = 2;
+        replyTextarea.placeholder = 'Añade tu respuesta aquí...';
+        replyTextarea.required = true;
+
+        const replyButton = document.createElement('button');
+        replyButton.type = 'submit';
+        replyButton.textContent = 'Enviar Respuesta';
+
+        replyForm.appendChild(replyTextarea);
+        replyForm.appendChild(document.createElement('br'));
+        replyForm.appendChild(replyButton);
+
+        replyForm.addEventListener('submit', e => {
+          e.preventDefault();
+          const answerText = replyTextarea.value.trim();
+          if (!answerText) {
+            alert('Por favor, escribe una respuesta.');
+            return;
+          }
+          faqs[index].answers.push(answerText);
+          saveFaqs();
+
+          const newAnswer = document.createElement('p');
+          newAnswer.classList.add('faq-answer');
+          newAnswer.textContent = answerText;
+          answersDiv.insertBefore(newAnswer, replyForm);
+
+          replyTextarea.value = '';
+        });
+
+        answersDiv.appendChild(replyForm);
+
+        question.addEventListener('click', () => {
+          answersDiv.style.display = (answersDiv.style.display === 'block') ? 'none' : 'block';
+        });
+
+        article.appendChild(question);
+        article.appendChild(answersDiv);
+
+        return article;
+      }
+
+      function renderFaqs() {
+        faqList.innerHTML = '';
+        faqs.forEach((faq, index) => {
+          faqList.appendChild(createFaqItem(faq, index));
+        });
+      }
+
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        const questionText = newQuestionInput.value.trim();
+        if (!questionText) {
+          alert('Por favor, escribe una pregunta.');
+          return;
+        }
+
+        faqs.push({ question: questionText, answers: [] });
+        saveFaqs();
+        renderFaqs();
+        form.reset();
+      });
+
+      renderFaqs();
+    });
+  </script>
+  <p>ㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤ</p>
+  <br>
+  <p>ㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤ</p>
+  <p>ㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤ</p>
+  <p>ㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤㅤ</p>
+  <br>
+  <footer class="footer">
+    <p>&copy; 2025 Banco PQRS. Todos los derechos reservados.</p>
+</body>
+</html>
